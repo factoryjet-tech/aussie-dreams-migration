@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website & E-Commerce Proposal — Aussie Dreams Migration | FactoryJet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --surface:            #FAFAF7;
+      --surface-bright:     #FFFFFF;
+      --surface-dim:        #F0F0EC;
+      --primary:            #0052CC;
+      --primary-container:  #E6F0FF;
+      --secondary:          #FF6B35;
+      --secondary-container:#FEF3E8;
+      --tertiary:           #10B981;
+      --tertiary-container: #E8FAF1;
+      --on-surface:         #1A1A1A;
+      --on-surface-variant: #64748B;
+      --outline:            #8A8A82;
+      --outline-variant:    #D9D9D2;
+      --dark-surface:       #0A0F1C;
+      --dark-surface-deep:  #070B14;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--on-surface);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─── */
+    .doc-header {
+      background: var(--dark-surface-deep);
+      color: #fff;
+      padding: 56px 64px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 80px
+      );
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .fj-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+    }
+    .brand-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.02em;
+    }
+    .brand-tagline {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 14px;
+    }
+    .header-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .header-subtitle {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 32px;
+    }
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .header-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .meta-value {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+    }
+    .header-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin: 28px 0;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .doc-body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 64px 40px;
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section {
+      margin-bottom: 64px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-number {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 27px);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .section-rule {
+      height: 1px;
+      background: var(--outline-variant);
+      margin-bottom: 32px;
+    }
+
+    /* ─── EXECUTIVE SUMMARY ─── */
+    .exec-summary-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 32px 36px;
+    }
+    .exec-summary-card p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+    .exec-summary-card p + p { margin-top: 14px; }
+    .highlight-word {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* ─── SCOPE TABLE ─── */
+    .scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .scope-table thead {
+      background: var(--dark-surface);
+      color: #fff;
+    }
+    .scope-table thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .scope-table thead th:last-child { text-align: center; }
+    .scope-table tbody tr:nth-child(even) { background: var(--surface-dim); }
+    .scope-table tbody tr:nth-child(odd)  { background: var(--surface-bright); }
+    .scope-table tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background 0.15s;
+    }
+    .scope-table tbody td {
+      padding: 13px 16px;
+      vertical-align: top;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .scope-table .td-feature {
+      font-weight: 600;
+      color: var(--on-surface);
+      width: 220px;
+    }
+    .scope-table .td-check {
+      text-align: center;
+      width: 80px;
+    }
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--tertiary-container);
+      border-radius: 50%;
+      color: var(--tertiary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .row-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+      font-weight: 500;
+    }
+    .tag-ai    { background: var(--primary-container); color: var(--primary); }
+    .tag-ecom  { background: var(--secondary-container); color: var(--secondary); }
+    .tag-seo   { background: var(--tertiary-container); color: var(--tertiary); }
+
+    /* ─── TIMELINE ─── */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .timeline-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+    .timeline-card.ongoing {
+      border-top-color: var(--tertiary);
+      grid-column: span 2;
+    }
+    .timeline-week {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .timeline-card.ongoing .timeline-week { color: var(--tertiary); }
+    .timeline-phase {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: 8px;
+    }
+    .timeline-desc {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* ─── TECH STACK ─── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .tech-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .tech-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .tech-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+    .tech-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .tech-note {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .tech-note strong { color: var(--primary); }
+
+    /* ─── COMMERCIAL ─── */
+    .price-hero {
+      background: var(--dark-surface);
+      border-radius: 14px;
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .price-left {}
+    .price-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 10px;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .price-words {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 24px;
+    }
+    .price-includes-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 12px;
+    }
+    .price-includes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .price-includes-list li {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+    .price-includes-list li::before {
+      content: '✓';
+      color: var(--tertiary);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .price-right {}
+    .milestones-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 16px;
+    }
+    .milestone {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 12px;
+    }
+    .milestone:last-of-type { margin-bottom: 0; }
+    .milestone-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .milestone-pct {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .milestone-amt {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .milestone-label {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.5);
+    }
+    .price-disclaimer {
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+      background: var(--surface-dim);
+      border-radius: 8px;
+      padding: 13px 18px;
+      line-height: 1.55;
+    }
+    .price-disclaimer strong { color: var(--on-surface); }
+
+    /* ─── ADD-ONS ─── */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .addon-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .addon-card.featured {
+      border-top-color: var(--secondary);
+      border-color: rgba(255,107,53,0.25);
+    }
+    .recommended-badge {
+      position: absolute;
+      top: -1px;
+      right: 20px;
+      background: var(--secondary);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 0 0 7px 7px;
+      font-weight: 500;
+    }
+    .addon-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: 4px;
+    }
+    .addon-price {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .addon-card.featured .addon-price { color: var(--secondary); }
+    .addon-divider {
+      height: 1px;
+      background: var(--outline-variant);
+      margin-bottom: 16px;
+    }
+    .addon-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .addon-features li {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .addon-features li::before {
+      content: '✓';
+      color: var(--tertiary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .addon-bundle-note {
+      background: var(--secondary-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .addon-bundle-note strong { color: var(--secondary); }
+
+    /* ─── WHY FACTORYJET ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .why-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 22px 22px 20px;
+    }
+    .why-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .why-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--on-surface);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .why-desc {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* ─── NEXT STEPS ─── */
+    .next-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .next-step {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 0;
+      position: relative;
+    }
+    .next-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 21px;
+      top: 44px;
+      bottom: 0;
+      width: 2px;
+      background: var(--outline-variant);
+    }
+    .step-num {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      z-index: 1;
+      position: relative;
+    }
+    .step-content {
+      padding: 8px 0 32px 16px;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--on-surface);
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 13.5px;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .step-desc a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ─── CTA BLOCK ─── */
+    .cta-block {
+      background: var(--dark-surface);
+      border-radius: 16px;
+      padding: 52px 56px;
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .cta-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 14px;
+    }
+    .cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .cta-sub {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 32px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    /* ─── FOOTER ─── */
+    .doc-footer {
+      background: var(--dark-surface-deep);
+      padding: 28px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-fj-badge {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+    }
+    .footer-brand-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.75); }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── PRINT ─── */
+    @media print {
+      .doc-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cta-block  { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .doc-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 680px) {
+      .doc-header { padding: 40px 24px 36px; }
+      .doc-body   { padding: 40px 20px; }
+      .price-hero { grid-template-columns: 1fr; }
+      .timeline-grid { grid-template-columns: 1fr; }
+      .timeline-card.ongoing { grid-column: span 1; }
+      .tech-grid  { grid-template-columns: 1fr 1fr; }
+      .addons-grid{ grid-template-columns: 1fr; }
+      .why-grid   { grid-template-columns: 1fr 1fr; }
+      .doc-footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+      .cta-block  { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════ HEADER ════════════════ -->
+  <header class="doc-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="fj-badge">FJ</div>
+        <div>
+          <div class="brand-name">FactoryJet Technologies</div>
+          <div class="brand-tagline">AI-Native Web & E-Commerce</div>
+        </div>
+      </div>
+      <div class="header-eyebrow">Project Proposal</div>
+      <h1 class="header-title">Website &amp; E-Commerce Proposal</h1>
+      <p class="header-subtitle">Prepared for Aussie Dreams Migration — Reena Augustine</p>
+      <div class="header-divider"></div>
+      <div class="header-meta">
+        <div class="header-meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">May 2026</span>
+        </div>
+        <div class="header-meta-item">
+          <span class="meta-label">Reference</span>
+          <span class="meta-value">FJ-ADM-2026-001</span>
+        </div>
+        <div class="header-meta-item">
+          <span class="meta-label">Valid For</span>
+          <span class="meta-value">30 days</span>
+        </div>
+        <div class="header-meta-item">
+          <span class="meta-label">Prepared By</span>
+          <span class="meta-value">Bhavesh Bhatt, Founder & CEO</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════ BODY ════════════════ -->
+  <main class="doc-body">
+
+    <!-- ─── 01 EXECUTIVE SUMMARY ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Executive Summary</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="exec-summary-card">
+        <p>
+          <span class="highlight-word">Aussie Dreams Migration</span> is a MARA-registered immigration consultancy
+          (MARN 1574327) with a strong track record guiding families and professionals through Australia's visa system.
+          Despite delivering real results for clients, the current web presence doesn't reflect that expertise — and it
+          doesn't allow potential clients to book services, purchase consultation packages, or engage outside business hours.
+        </p>
+        <p>
+          FactoryJet proposes to redesign and rebuild the Aussie Dreams Migration website as a
+          <span class="highlight-word">modern, AI-ready, e-commerce-enabled platform</span> — drawing inspiration from
+          top-tier immigration portals like Boundless.com. The result: a site that builds trust from the first scroll,
+          converts visitors into paying clients 24/7, and attracts global traffic through strategic SEO.
+        </p>
+        <p>
+          Beyond just a new look, the rebuilt site will feature a fully functional
+          <span class="highlight-word">online shop for visa and consulting packages</span>, automated booking via
+          Calendly/Cal.com, a CMS-powered blog for ongoing SEO content, and
+          <span class="highlight-word">AI-ready structured data</span> so Aussie Dreams shows up prominently in Google
+          AI Overviews, ChatGPT answers, and Perplexity results — the new frontier of search visibility.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─── 02 SCOPE OF WORK ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Scope of Work</h2>
+      </div>
+      <div class="section-rule"></div>
+      <table class="scope-table">
+        <thead>
+          <tr>
+            <th style="width:28%">Page / Feature</th>
+            <th>Description</th>
+            <th>Included</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-feature">Homepage</td>
+            <td>Hero section, trust signals, how-it-works walkthrough, featured packages showcase, client testimonials, and primary CTA.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Services Hub</td>
+            <td>All 9 visa categories displayed as interactive cards, each linking to a dedicated detail page.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Service Detail Pages ×9</td>
+            <td>One SEO-optimized page per visa category — including full description, eligibility checklist, FAQ accordion, and CTA.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">About Us</td>
+            <td>Reena's professional story, MARA credentials and MARN display, mission statement, and professional photography placement.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Shop Page <span class="row-tag tag-ecom">E-Commerce</span></td>
+            <td>Full product grid for consulting and visa packages. Filter by category. Add-to-cart functionality.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Product Detail Pages</td>
+            <td>Virtual product layout per package — what's included, turnaround, price, Stripe payment, and add-to-cart.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Resources / Blog</td>
+            <td>CMS-powered blog with category filters, author display, SEO metadata, and Open Graph images. Reena or team can publish without a developer.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Contact Us</td>
+            <td>Lead capture form with field validation, Calendly / Cal.com booking integration, and auto-confirmation email to client and Reena.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Checkout &amp; Cart <span class="row-tag tag-ecom">E-Commerce</span></td>
+            <td>Full Stripe checkout, order confirmation email, PDF invoice generation, and order history in admin.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">Content Writing <span class="row-tag tag-seo">SEO</span></td>
+            <td>Professionally researched, fully written copy for all pages — optimized for SEO, AEO (Answer Engine), GEO (Generative Engine), and AIO (AI Overview) visibility.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">AI-Ready Website <span class="row-tag tag-ai">AI</span></td>
+            <td>Structured data (JSON-LD), semantic HTML throughout, FAQ schema, entity optimization for ChatGPT, Perplexity, and Google AI Overviews.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+          <tr>
+            <td class="td-feature">SEO &amp; Conversion <span class="row-tag tag-seo">SEO</span></td>
+            <td>On-page SEO best practices, Core Web Vitals optimization, strategic CTA placement, and conversion-focused trust signals throughout.</td>
+            <td class="td-check"><span class="check-icon">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ─── 03 PROJECT TIMELINE ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Project Timeline</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <div class="timeline-week">Week 1</div>
+          <div class="timeline-phase">Discovery &amp; Design</div>
+          <div class="timeline-desc">Brand questionnaire, content gathering, wireframes for all key pages, and full design system built in Figma. Reena receives designs for review by end of week.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-week">Week 2</div>
+          <div class="timeline-phase">Design Approval &amp; Dev Kickoff</div>
+          <div class="timeline-desc">Reena reviews Figma designs and provides feedback. Revisions incorporated. Development begins on core pages once designs are approved.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-week">Week 3</div>
+          <div class="timeline-phase">Core Pages &amp; E-Commerce</div>
+          <div class="timeline-desc">Service pages, About Us, Blog, Shop, and Product detail pages built and wired up. Stripe payment integration, cart, and checkout fully functional.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-week">Week 4</div>
+          <div class="timeline-phase">Content, QA &amp; Revisions</div>
+          <div class="timeline-desc">All copy populated, mobile responsiveness QA across devices, Calendly integration tested. Two rounds of client revisions included.</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-week">Week 5</div>
+          <div class="timeline-phase">Launch &amp; Handover</div>
+          <div class="timeline-desc">DNS migration, SSL certificate setup, final pre-launch checks, and go-live. Admin training session with Reena. 30-day post-launch support period begins.</div>
+        </div>
+        <div class="timeline-card ongoing">
+          <div class="timeline-week">Ongoing</div>
+          <div class="timeline-phase">Post-Launch Support — 30 Days Complimentary</div>
+          <div class="timeline-desc">Bug fixes, minor tweaks, and questions answered at no additional cost for 30 days after launch. Optional maintenance retainer available after this period.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 04 TECHNOLOGY STACK ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Technology Stack</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-icon">⚡</div>
+          <div>
+            <div class="tech-name">Next.js</div>
+            <div class="tech-label">Frontend Framework</div>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">📝</div>
+          <div>
+            <div class="tech-name">FactoryJet CMS</div>
+            <div class="tech-label">Content Management</div>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">💳</div>
+          <div>
+            <div class="tech-name">Stripe</div>
+            <div class="tech-label">Payment Processing</div>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">📅</div>
+          <div>
+            <div class="tech-name">Calendly / Cal.com</div>
+            <div class="tech-label">Booking Integration</div>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">✉️</div>
+          <div>
+            <div class="tech-name">Resend / Postmark</div>
+            <div class="tech-label">Transactional Email</div>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🤖</div>
+          <div>
+            <div class="tech-name">AI-Ready Architecture</div>
+            <div class="tech-label">Schema + Semantic HTML</div>
+          </div>
+        </div>
+      </div>
+      <div class="tech-note">
+        <strong>About Reena's platform:</strong> The Aussie Dreams Migration site will be built on FactoryJet's managed platform — fully isolated with her own domain, content, and e-commerce store. Reena gets a secure admin login to manage pages, blog posts, products, and pricing independently. <strong>No developer needed for day-to-day updates.</strong>
+      </div>
+    </section>
+
+    <!-- ─── 05 COMMERCIAL PROPOSAL ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Commercial Proposal</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="price-hero">
+        <div class="price-left">
+          <div class="price-eyebrow">Total Project Investment</div>
+          <div class="price-amount">INR 1,59,000</div>
+          <div class="price-words">One Lakh Fifty-Nine Thousand Rupees</div>
+          <div class="price-includes-label">Everything included</div>
+          <ul class="price-includes-list">
+            <li>Custom-designed website (all pages + shop)</li>
+            <li>Full e-commerce with Stripe integration</li>
+            <li>Virtual product &amp; consulting package pages</li>
+            <li>AI-ready website (schema, semantic markup)</li>
+            <li>SEO &amp; conversion optimized throughout</li>
+            <li>Fully mobile responsive</li>
+            <li>SSL, hosting setup &amp; DNS migration</li>
+            <li>30-day post-launch support included</li>
+          </ul>
+        </div>
+        <div class="price-right">
+          <div class="milestones-label">Payment Milestones</div>
+          <div class="milestone">
+            <div class="milestone-top">
+              <span class="milestone-pct">60%</span>
+              <span class="milestone-amt">₹95,400</span>
+            </div>
+            <div class="milestone-label">Milestone 1 — On project kickoff &amp; contract signing</div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-top">
+              <span class="milestone-pct">40%</span>
+              <span class="milestone-amt">₹63,600</span>
+            </div>
+            <div class="milestone-label">Milestone 2 — On site launch &amp; final delivery</div>
+          </div>
+        </div>
+      </div>
+      <div class="price-disclaimer">
+        <strong>Note on additional costs:</strong> Domain registration (~₹1,500/year) and Stripe transaction fees (2.9% + $0.30 per transaction) are borne directly by the client. Hosting is included in the project scope for the first year on FactoryJet's managed platform.
+      </div>
+    </section>
+
+    <!-- ─── 06 OPTIONAL ADD-ONS ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Optional Add-On Services</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="addons-grid">
+
+        <div class="addon-card">
+          <div class="addon-name">Website Maintenance</div>
+          <div class="addon-price">₹2,999 / month</div>
+          <div class="addon-divider"></div>
+          <ul class="addon-features">
+            <li>Security updates &amp; monitoring</li>
+            <li>Content updates (up to 4/month)</li>
+            <li>Performance monitoring</li>
+            <li>Monthly health report</li>
+            <li>Priority support response</li>
+          </ul>
+        </div>
+
+        <div class="addon-card featured">
+          <div class="recommended-badge">Recommended</div>
+          <div class="addon-name">AI SEO Services</div>
+          <div class="addon-price">₹9,999 / month</div>
+          <div class="addon-divider"></div>
+          <ul class="addon-features">
+            <li>SEO, AEO, GEO &amp; AIO optimization</li>
+            <li>4 optimized blog posts per month</li>
+            <li>Keyword research &amp; rank tracking</li>
+            <li>AI Overviews &amp; Perplexity visibility</li>
+            <li>Monthly SEO performance report</li>
+          </ul>
+        </div>
+
+        <div class="addon-card">
+          <div class="addon-name">Social Media Management</div>
+          <div class="addon-price">₹19,999 / month</div>
+          <div class="addon-divider"></div>
+          <ul class="addon-features">
+            <li>10 posts per month</li>
+            <li>5 short-form videos (Reels / Shorts)</li>
+            <li>2 channels: Instagram + YouTube</li>
+            <li>Caption writing &amp; hashtag strategy</li>
+            <li>Scheduling &amp; overall management</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="addon-bundle-note">
+        <strong>Bundle discount:</strong> Subscribe to 2 or more add-on services and receive <strong>10% off</strong> the combined monthly retainer — every month.
+      </div>
+    </section>
+
+    <!-- ─── 07 WHY FACTORYJET ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">07</span>
+        <h2 class="section-title">Why FactoryJet</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon">🚀</span>
+          <div class="why-title">500+ Websites Delivered</div>
+          <div class="why-desc">25+ years of combined experience building high-converting websites for businesses across retail, services, and consulting.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">💰</span>
+          <div class="why-title">60–70% Cheaper Than Local Agencies</div>
+          <div class="why-desc">Enterprise design and development quality at India-based rates. You get more for significantly less — without compromise.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">⚡</span>
+          <div class="why-title">Fast Turnaround</div>
+          <div class="why-desc">4–5 week delivery with clear milestone checkpoints at every stage. You always know exactly where your project stands.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🔒</span>
+          <div class="why-title">Managed Platform</div>
+          <div class="why-desc">No WordPress plugin exploits, no update nightmares. A purpose-built managed platform that's fast, secure, and reliable.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🛍️</span>
+          <div class="why-title">E-Commerce Expertise</div>
+          <div class="why-desc">Shopify stores and custom e-commerce solutions across retail, services, and consulting businesses like Aussie Dreams Migration.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🤝</span>
+          <div class="why-title">Post-Launch Partnership</div>
+          <div class="why-desc">30 days of complimentary support after launch. We're invested in your site's long-term success — not just the go-live date.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 08 NEXT STEPS ─── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <h2 class="section-title">Next Steps</h2>
+      </div>
+      <div class="section-rule"></div>
+      <div class="next-steps-list">
+        <div class="next-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Review This Proposal</div>
+            <div class="step-desc">Go through the scope, timeline, and commercial terms. Note any questions or changes you'd like to discuss — no question is too small.</div>
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Approval &amp; Contract</div>
+            <div class="step-desc">Reply to Bhavesh at <a href="mailto:bhavesh@factoryjet.com">bhavesh@factoryjet.com</a> to accept. A formal service agreement will be sent within 24 hours for digital signature.</div>
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Kickoff Payment</div>
+            <div class="step-desc">60% (₹95,400) is due on contract signing to kick off the project. Accepted via bank transfer, UPI, or international wire.</div>
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Discovery Call &amp; Kickoff</div>
+            <div class="step-desc">A 60-minute discovery call to capture brand inputs, existing content, visual preferences, visa categories, and package details. This is where we get everything we need to build.</div>
+          </div>
+        </div>
+        <div class="next-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">We Build — You Approve</div>
+            <div class="step-desc">Designs arrive in Week 1 for your review. Your new Aussie Dreams Migration website goes live in 4–5 weeks from kickoff.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CTA ─── -->
+    <div class="cta-block">
+      <div class="cta-eyebrow">Ready to move forward?</div>
+      <h2 class="cta-headline">Ready to build your dream website, Reena?</h2>
+      <p class="cta-sub">Accept this proposal or schedule a call — Bhavesh will respond within 24 hours.</p>
+      <div class="cta-buttons">
+        <a class="btn-primary" href="mailto:bhavesh@factoryjet.com?subject=Aussie%20Dreams%20Migration%20-%20Proposal%20Acceptance&body=Hi%20Bhavesh%2C%0A%0AI%20would%20like%20to%20accept%20the%20proposal%20FJ-ADM-2026-001%20for%20the%20Aussie%20Dreams%20Migration%20website.%0A%0APlease%20send%20through%20the%20service%20agreement.%0A%0AThank%20you%2C%0AReena">Accept Proposal</a>
+        <a class="btn-outline" href="tel:+91">Schedule a Call</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="doc-footer">
+    <div class="footer-brand">
+      <div class="footer-fj-badge">FJ</div>
+      <span class="footer-brand-name">FactoryJet Technologies</span>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:bhavesh@factoryjet.com">bhavesh@factoryjet.com</a>
+      <a href="https://factoryjet.com" target="_blank" rel="noopener">factoryjet.com</a>
+    </div>
+    <div class="footer-copy">© 2026 FactoryJet Technologies. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
