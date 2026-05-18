@@ -1785,9 +1785,100 @@
     .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
   }
 
+  /* ── HAMBURGER BUTTON ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .nav-hamburger:hover { background: rgba(255,255,255,0.08); }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── MOBILE MENU OVERLAY ── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(11, 29, 58, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 40px 32px;
+  }
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+  }
+  .mobile-nav-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 16px 24px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: color 0.2s;
+  }
+  .mobile-nav-link:hover { color: var(--gold-bright); }
+  .mobile-cta {
+    margin-top: 20px;
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy) !important;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 36px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    width: auto;
+    border-bottom: none;
+  }
+
   @media (max-width: 640px) {
     nav { padding: 0 4%; }
     .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
     .hero-content { padding: 100px 4% 60px; }
     .stats-section, .services-section, .hiw-section, .about-section, .shop-section, .product-section, .testimonials-section, .blog-section, .faq-section, .contact-section { padding: 60px 4%; }
     footer { padding: 60px 4% 32px; }
@@ -1803,6 +1894,17 @@
     .about-highlights { grid-template-columns: 1fr; }
     .product-includes { grid-template-columns: 1fr; }
     .contact-form { padding: 24px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-h1 { font-size: clamp(28px, 9vw, 40px); }
+    .bento-num { font-size: clamp(34px, 9vw, 48px); }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; display: block; }
+    .hero-actions { flex-direction: column; gap: 10px; }
+    .hero-trust-badges { flex-direction: column; gap: 6px; }
+    .nav-logo-name { font-size: 14px; }
+    .nav-logo-sub { font-size: 9px; }
+    .hero-content { padding: 90px 4% 50px; }
   }
 </style>
 </head>
@@ -1826,8 +1928,25 @@
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact" class="nav-cta">Book Consultation</a></li>
     </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <ul class="mobile-nav-links">
+      <li><a href="#services" class="mobile-nav-link">Services</a></li>
+      <li><a href="#about" class="mobile-nav-link">About Reena</a></li>
+      <li><a href="#shop" class="mobile-nav-link">Packages</a></li>
+      <li><a href="#testimonials" class="mobile-nav-link">Reviews</a></li>
+      <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="mobile-cta mobile-nav-link">Book Free Consultation →</a>
+  </div>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -2716,6 +2835,42 @@
       nav.style.background = 'rgba(11, 29, 58, 0.75)';
     }
   }, { passive: true });
+
+  // ── HAMBURGER MENU ──
+  (function() {
+    var hamburger = document.getElementById('nav-hamburger');
+    var mobileMenu = document.getElementById('mobile-menu');
+    if (!hamburger || !mobileMenu) return;
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', function() {
+      if (mobileMenu.classList.contains('open')) { closeMenu(); } else { openMenu(); }
+    });
+
+    // Close on any nav link click
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { closeMenu(); }
+    });
+  })();
 </script>
 
 </body>

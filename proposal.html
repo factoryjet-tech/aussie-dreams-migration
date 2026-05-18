@@ -776,6 +776,17 @@
       color: rgba(255,255,255,0.25);
     }
 
+    /* ─── SCOPE TABLE MOBILE WRAP ─── */
+    .scope-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--outline-variant);
+    }
+    .scope-table-wrap .scope-table {
+      min-width: 480px;
+    }
+
     /* ─── PRINT ─── */
     @media print {
       .doc-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -786,7 +797,7 @@
     @media (max-width: 680px) {
       .doc-header { padding: 40px 24px 36px; }
       .doc-body   { padding: 40px 20px; }
-      .price-hero { grid-template-columns: 1fr; }
+      .price-hero { grid-template-columns: 1fr; padding: 32px 24px; }
       .timeline-grid { grid-template-columns: 1fr; }
       .timeline-card.ongoing { grid-column: span 1; }
       .tech-grid  { grid-template-columns: 1fr 1fr; }
@@ -794,6 +805,34 @@
       .why-grid   { grid-template-columns: 1fr 1fr; }
       .doc-footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
       .cta-block  { padding: 40px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .doc-header { padding: 28px 16px 24px; }
+      .doc-body   { padding: 28px 14px; }
+      .header-title { font-size: clamp(22px, 7vw, 30px); }
+      .tech-grid  { grid-template-columns: 1fr; }
+      .why-grid   { grid-template-columns: 1fr; }
+      .cta-block  { padding: 32px 16px; }
+      .cta-buttons { flex-direction: column; align-items: stretch; gap: 10px; }
+      .btn-primary, .btn-outline { width: 100%; text-align: center; }
+      .header-meta { gap: 14px; }
+      .price-hero { padding: 24px 16px; gap: 24px; }
+      .price-amount { font-size: clamp(26px, 8vw, 36px); }
+      .exec-summary-card { padding: 22px 18px; }
+      .milestone { padding: 16px 18px; }
+      .timeline-card { padding: 18px 16px; }
+      .section-rule { margin-bottom: 20px; }
+    }
+
+    @media (max-width: 375px) {
+      .doc-header { padding: 22px 14px 20px; }
+      .doc-body   { padding: 22px 12px; }
+      .header-title { font-size: 20px; }
+      .brand-name { font-size: 13px; }
+      .exec-summary-card { padding: 18px 14px; }
+      .exec-summary-card p { font-size: 14px; }
+      .cta-block { padding: 24px 12px; }
     }
   </style>
 </head>
@@ -874,6 +913,7 @@
         <h2 class="section-title">Scope of Work</h2>
       </div>
       <div class="section-rule"></div>
+      <div class="scope-table-wrap">
       <table class="scope-table">
         <thead>
           <tr>
@@ -945,6 +985,7 @@
           </tr>
         </tbody>
       </table>
+      </div><!-- /.scope-table-wrap -->
     </section>
 
     <!-- ─── 03 PROJECT TIMELINE ─── -->
